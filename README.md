@@ -1,1 +1,0 @@
-# koryazhkina_labs
