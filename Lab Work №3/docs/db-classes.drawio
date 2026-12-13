@@ -1,0 +1,128 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="db-classes" name="ER-модель · Оформление заказа">
+    <mxGraphModel grid="1" gridSize="10" page="0" pageWidth="2350" pageHeight="1720" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n1" value="ER-модель · Оформление заказа" vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=28;fontColor=#1F2937;fillColor=none;strokeColor=none;spacing=4;fontStyle=1;">
+          <mxGeometry as="geometry" x="40" y="20" width="2270" height="48" />
+        </mxCell>
+        <mxCell id="n2" value="6 сущностей · Crow’s Foot · типы PostgreSQL; EF Core использует эквивалентные типы SQLite при учебном запуске" vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontColor=#1F2937;fillColor=none;strokeColor=none;spacing=4;">
+          <mxGeometry as="geometry" x="40" y="78" width="2270" height="52" />
+        </mxCell>
+        <mxCell id="stores" value="" vertex="1" parent="1" style="rounded=0;fillColor=#FFFFFF;strokeColor=#4A5D72;strokeWidth=2;">
+          <mxGeometry as="geometry" x="60" y="200" width="520" height="350" />
+        </mxCell>
+        <mxCell id="n4" value="stores · Store" vertex="1" parent="1" style="rounded=0;fillColor=#174A78;strokeColor=#174A78;fontColor=#FFFFFF;fontStyle=1;fontFamily=Arial;fontSize=21;align=center;verticalAlign=middle;">
+          <mxGeometry as="geometry" x="60" y="200" width="520" height="50" />
+        </mxCell>
+        <mxCell id="n5" value="Id : uuid [PK, NN, UQ]&#10;Name : varchar(120) [NN]&#10;CountryCode : varchar(2) [NN]&#10;Currency : varchar(3) [NN]&#10;TimeZoneId : varchar(80) [NN]" vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontColor=#1F2937;fillColor=none;strokeColor=none;spacing=4;verticalAlign=top;">
+          <mxGeometry as="geometry" x="72" y="262" width="496" height="278" />
+        </mxCell>
+        <mxCell id="menu" value="" vertex="1" parent="1" style="rounded=0;fillColor=#FFFFFF;strokeColor=#4A5D72;strokeWidth=2;">
+          <mxGeometry as="geometry" x="900" y="200" width="520" height="350" />
+        </mxCell>
+        <mxCell id="n7" value="menu_items · MenuItem" vertex="1" parent="1" style="rounded=0;fillColor=#174A78;strokeColor=#174A78;fontColor=#FFFFFF;fontStyle=1;fontFamily=Arial;fontSize=21;align=center;verticalAlign=middle;">
+          <mxGeometry as="geometry" x="900" y="200" width="520" height="50" />
+        </mxCell>
+        <mxCell id="n8" value="Id : uuid [PK, NN, UQ]&#10;StoreId : uuid [FK, NN]&#10;Name : varchar(120) [NN]&#10;PriceMinor : bigint [NN]&#10;Available : boolean [NN]" vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontColor=#1F2937;fillColor=none;strokeColor=none;spacing=4;verticalAlign=top;">
+          <mxGeometry as="geometry" x="912" y="262" width="496" height="278" />
+        </mxCell>
+        <mxCell id="links" value="" vertex="1" parent="1" style="rounded=0;fillColor=#FFFFFF;strokeColor=#4A5D72;strokeWidth=2;">
+          <mxGeometry as="geometry" x="1740" y="200" width="520" height="260" />
+        </mxCell>
+        <mxCell id="n10" value="promotion_menu_items" vertex="1" parent="1" style="rounded=0;fillColor=#174A78;strokeColor=#174A78;fontColor=#FFFFFF;fontStyle=1;fontFamily=Arial;fontSize=21;align=center;verticalAlign=middle;">
+          <mxGeometry as="geometry" x="1740" y="200" width="520" height="50" />
+        </mxCell>
+        <mxCell id="n11" value="PromotionId : uuid [PK, FK, NN]&#10;MenuItemId : uuid [PK, FK, NN]&#10;PK/UQ : (PromotionId, MenuItemId)" vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontColor=#1F2937;fillColor=none;strokeColor=none;spacing=4;verticalAlign=top;">
+          <mxGeometry as="geometry" x="1752" y="262" width="496" height="188" />
+        </mxCell>
+        <mxCell id="promotions" value="" vertex="1" parent="1" style="rounded=0;fillColor=#FFFFFF;strokeColor=#4A5D72;strokeWidth=2;">
+          <mxGeometry as="geometry" x="1740" y="840" width="520" height="450" />
+        </mxCell>
+        <mxCell id="n13" value="promotions · Promotion" vertex="1" parent="1" style="rounded=0;fillColor=#174A78;strokeColor=#174A78;fontColor=#FFFFFF;fontStyle=1;fontFamily=Arial;fontSize=21;align=center;verticalAlign=middle;">
+          <mxGeometry as="geometry" x="1740" y="840" width="520" height="50" />
+        </mxCell>
+        <mxCell id="n14" value="Id : uuid [PK, NN, UQ]&#10;StoreId : uuid [FK, NULL]&#10;CountryCode : varchar(2) [NN]&#10;Scope : varchar(12) [NN]&#10;Title : varchar(120) [NN]&#10;DiscountPercent : integer [NN]&#10;StartsOn : date [NN]&#10;EndsOn : date [NN]" vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontColor=#1F2937;fillColor=none;strokeColor=none;spacing=4;verticalAlign=top;">
+          <mxGeometry as="geometry" x="1752" y="902" width="496" height="378" />
+        </mxCell>
+        <mxCell id="orders" value="" vertex="1" parent="1" style="rounded=0;fillColor=#FFFFFF;strokeColor=#4A5D72;strokeWidth=2;">
+          <mxGeometry as="geometry" x="60" y="940" width="520" height="550" />
+        </mxCell>
+        <mxCell id="n16" value="orders · Order" vertex="1" parent="1" style="rounded=0;fillColor=#174A78;strokeColor=#174A78;fontColor=#FFFFFF;fontStyle=1;fontFamily=Arial;fontSize=21;align=center;verticalAlign=middle;">
+          <mxGeometry as="geometry" x="60" y="940" width="520" height="50" />
+        </mxCell>
+        <mxCell id="n17" value="Id : uuid [PK, NN, UQ]&#10;StoreId : uuid [FK, NN]&#10;Number : varchar(34) [NN, UQ]&#10;ContactEmail : varchar(254) [NN]&#10;Fulfillment : varchar(20) [NN]&#10;PaymentMethod : varchar(20) [NN]&#10;Status : varchar(20) [NN]&#10;TotalMinor : bigint [NN]&#10;Currency : varchar(3) [NN]&#10;CreatedAtUtc : timestamp with time zone [NN]" vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontColor=#1F2937;fillColor=none;strokeColor=none;spacing=4;verticalAlign=top;">
+          <mxGeometry as="geometry" x="72" y="1002" width="496" height="478" />
+        </mxCell>
+        <mxCell id="lines" value="" vertex="1" parent="1" style="rounded=0;fillColor=#FFFFFF;strokeColor=#4A5D72;strokeWidth=2;">
+          <mxGeometry as="geometry" x="900" y="940" width="520" height="450" />
+        </mxCell>
+        <mxCell id="n19" value="order_items · OrderItem" vertex="1" parent="1" style="rounded=0;fillColor=#174A78;strokeColor=#174A78;fontColor=#FFFFFF;fontStyle=1;fontFamily=Arial;fontSize=21;align=center;verticalAlign=middle;">
+          <mxGeometry as="geometry" x="900" y="940" width="520" height="50" />
+        </mxCell>
+        <mxCell id="n20" value="Id : uuid [PK, NN, UQ]&#10;OrderId : uuid [FK, NN]&#10;MenuItemId : uuid [FK, NN]&#10;PromotionId : uuid [FK, NULL]&#10;NameSnapshot : varchar(120) [NN]&#10;UnitPriceMinor : bigint [NN]&#10;Quantity : integer [NN]&#10;UQ : (OrderId, MenuItemId)" vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontColor=#1F2937;fillColor=none;strokeColor=none;spacing=4;verticalAlign=top;">
+          <mxGeometry as="geometry" x="912" y="1002" width="496" height="378" />
+        </mxCell>
+        <mxCell id="relation0" edge="1" parent="1" style="edgeStyle=none;html=0;rounded=0;strokeColor=#4A5D72;strokeWidth=2;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=1.0;exitY=0.45714285714285713;exitDx=0;exitDy=0;entryX=0.0;entryY=0.45714285714285713;entryDx=0;entryDy=0;" source="stores" target="menu">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="n21" value="1 → 0..*&#10;меню магазина" vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#1F2937;fillColor=#FFFFFF;strokeColor=none;spacing=4;">
+          <mxGeometry as="geometry" x="600" y="280" width="280" height="55" />
+        </mxCell>
+        <mxCell id="relation1" edge="1" parent="1" style="edgeStyle=none;html=0;rounded=0;strokeColor=#4A5D72;strokeWidth=2;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=1.0;exitY=0.45714285714285713;exitDx=0;exitDy=0;entryX=0.0;entryY=0.6153846153846154;entryDx=0;entryDy=0;" source="menu" target="links">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="n22" value="1 → 0..*&#10;участие позиции в акции" vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#1F2937;fillColor=#FFFFFF;strokeColor=none;spacing=4;">
+          <mxGeometry as="geometry" x="1435" y="280" width="290" height="55" />
+        </mxCell>
+        <mxCell id="relation2" edge="1" parent="1" style="edgeStyle=none;html=0;rounded=0;strokeColor=#4A5D72;strokeWidth=2;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.5;entryY=1.0;entryDx=0;entryDy=0;" source="promotions" target="links">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="n23" value="1 → 0..*&#10;позиции акции" vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#1F2937;fillColor=#FFFFFF;strokeColor=none;spacing=4;">
+          <mxGeometry as="geometry" x="2020" y="560" width="270" height="65" />
+        </mxCell>
+        <mxCell id="relation3" edge="1" parent="1" style="edgeStyle=none;html=0;rounded=0;strokeColor=#4A5D72;strokeWidth=2;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=1.0;exitY=0.8;exitDx=0;exitDy=0;entryX=0.21153846153846154;entryY=0.0;entryDx=0;entryDy=0;" source="stores" target="promotions">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="700" y="480" />
+              <mxPoint x="700" y="675" />
+              <mxPoint x="1850" y="675" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n24" value="0..1 → 0..* · магазин местной акции" vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#1F2937;fillColor=#FFFFFF;strokeColor=none;spacing=4;">
+          <mxGeometry as="geometry" x="1250" y="605" width="550" height="44" />
+        </mxCell>
+        <mxCell id="relation4" edge="1" parent="1" style="edgeStyle=none;html=0;rounded=0;strokeColor=#4A5D72;strokeWidth=2;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" source="stores" target="orders">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="n25" value="1 → 0..*&#10;заказы магазина" vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#1F2937;fillColor=#FFFFFF;strokeColor=none;spacing=4;">
+          <mxGeometry as="geometry" x="50" y="720" width="250" height="65" />
+        </mxCell>
+        <mxCell id="relation5" edge="1" parent="1" style="edgeStyle=none;html=0;rounded=0;strokeColor=#4A5D72;strokeWidth=2;startArrow=ERmandOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" source="menu" target="lines">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="n26" value="1 → 0..*&#10;позиция в заказах" vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#1F2937;fillColor=#FFFFFF;strokeColor=none;spacing=4;">
+          <mxGeometry as="geometry" x="1185" y="740" width="330" height="65" />
+        </mxCell>
+        <mxCell id="relation6" edge="1" parent="1" style="edgeStyle=none;html=0;rounded=0;strokeColor=#4A5D72;strokeWidth=2;startArrow=ERmandOne;startFill=0;endArrow=ERoneToMany;endFill=0;exitX=1.0;exitY=0.45454545454545453;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5555555555555556;entryDx=0;entryDy=0;" source="orders" target="lines">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="n27" value="1 → 1..*&#10;состав заказа" vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#1F2937;fillColor=#FFFFFF;strokeColor=none;spacing=4;">
+          <mxGeometry as="geometry" x="600" y="1100" width="280" height="65" />
+        </mxCell>
+        <mxCell id="relation7" edge="1" parent="1" style="edgeStyle=none;html=0;rounded=0;strokeColor=#4A5D72;strokeWidth=2;startArrow=ERzeroToOne;startFill=0;endArrow=ERzeroToMany;endFill=0;exitX=0.0;exitY=0.7111111111111111;exitDx=0;exitDy=0;entryX=1.0;entryY=0.4888888888888889;entryDx=0;entryDy=0;" source="promotions" target="lines">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="n28" value="0..1 → 0..*&#10;применённая акция" vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=17;fontColor=#1F2937;fillColor=#FFFFFF;strokeColor=none;spacing=4;">
+          <mxGeometry as="geometry" x="1435" y="1070" width="290" height="65" />
+        </mxCell>
+        <mxCell id="n29" value="PK — первичный ключ; FK — внешний ключ; NN — NOT NULL; NULL — необязательное поле; UQ — уникальность.&#10;Связь MenuItem ↔ Promotion (*..*) реализована таблицей promotion_menu_items; Order содержит не менее одной OrderItem." vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontColor=#1F2937;fillColor=none;strokeColor=none;spacing=4;">
+          <mxGeometry as="geometry" x="45" y="1570" width="2240" height="90" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

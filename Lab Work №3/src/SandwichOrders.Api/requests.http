@@ -1,0 +1,29 @@
+@host = http://localhost:5083
+
+### Успех: два сэндвича, местная скидка 15%, итого 51000 копеек
+POST {{host}}/api/orders
+Content-Type: application/json
+
+{
+  "storeId": "00000000-0000-0000-0000-000000000001",
+  "email": "student@example.com",
+  "fulfillment": "Pickup",
+  "paymentMethod": "PayOnReceipt",
+  "items": [
+    { "menuItemId": "00000000-0000-0000-0000-000000000101", "quantity": 2 }
+  ]
+}
+
+### Ошибка: позиция недоступна, заказ не сохраняется
+POST {{host}}/api/orders
+Content-Type: application/json
+
+{
+  "storeId": "00000000-0000-0000-0000-000000000001",
+  "email": "student@example.com",
+  "fulfillment": "Pickup",
+  "paymentMethod": "PayOnReceipt",
+  "items": [
+    { "menuItemId": "00000000-0000-0000-0000-000000000102", "quantity": 1 }
+  ]
+}
